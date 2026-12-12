@@ -1,0 +1,81 @@
+---
+import AppIcon from "@/components/AppIcon.astro";
+import HeroButton from "@/components/HeroButton.astro";
+import McSrvrSDevices from "@/components/McSrvrSDevices.astro";
+import { getLocale } from "@/lib/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const locale = getLocale(Astro.currentLocale);
+const t = {
+  en: {
+    McSrvrS: "Your Minecraft servers at a glance.",
+    FnPilot: "Function keys that adapt to each app.",
+    NBTPlus: "A simple NBT editor for Mac.",
+    learnMore: "Learn more",
+    allProjects: "View all projects",
+  },
+  "zh-cn": {
+    McSrvrS: "随时随地查看Minecraft服务器状态。",
+    FnPilot: "根据当前应用自动切换功能键模式。",
+    NBTPlus: "适用于Mac的简洁NBT编辑器。",
+    learnMore: "了解详情",
+    allProjects: "查看全部项目",
+  },
+}[locale];
+
+const products = [
+  { name: "McSrvrS", stage: "Alpha" },
+  { name: "FnPilot", stage: "Beta" },
+  { name: "NBTPlus", stage: "Dev" },
+] as const;
+---
+
+<div class="grid gap-3 text-center md:grid-cols-2 md:px-3">
+  {products.map(({ name, stage }) => {
+    const featured = name === "McSrvrS";
+    const Heading = featured ? "h1" : "h2";
+    const slug = name.toLowerCase();
+    const icon = `https://images-bucket.aaron212.com/portfolio/${slug}/${name}-macOS`;
+    return (
+      <section
+        class:list={[
+          "bg-surface flex flex-col items-center px-6 py-10 lg:py-12",
+          featured && "from-surface-muted to-surface bg-linear-to-b md:col-span-2 md:-mx-3",
+        ]}
+      >
+        <p class="text-secondary mb-1 text-sm font-medium">{stage}</p>
+        <Heading
+          class:list={["font-semibold tracking-tight", featured ? "text-5xl lg:text-6xl" : "text-4xl lg:text-5xl"]}
+        >
+          {name}
+        </Heading>
+        <p class:list={["mt-2 text-balance", featured ? "text-xl lg:text-2xl" : "text-lg lg:text-xl"]}>{t[name]}</p>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <HeroButton
+            label={t.learnMore}
+            href={getRelativeLocaleUrl(locale, `/projects/${slug}`)}
+            variant="primary"
+            context={name}
+          />
+          <HeroButton label="GitHub" href={`https://github.com/Aaron-212/${name}`} variant="secondary" context={name} />
+        </div>
+        {featured ? (
+          <McSrvrSDevices />
+        ) : (
+          <div class="mt-10">
+            <AppIcon
+              lightSrc={`${icon}-Default-1024%401x.png`}
+              darkSrc={`${icon}-Dark-1024%401x.png`}
+              alt=""
+              class="size-40 drop-shadow-xl lg:size-48"
+              sizes="(min-width: 64rem) 12rem, 10rem"
+            />
+          </div>
+        )}
+      </section>
+    );
+  })}
+</div>
+<div class="mt-10 text-center">
+  <HeroButton label={t.allProjects} href={getRelativeLocaleUrl(locale, "/projects")} variant="secondary" />
+</div>

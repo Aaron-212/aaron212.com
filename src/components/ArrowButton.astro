@@ -1,16 +1,15 @@
 ---
+import { Icon } from "astro-icon/components";
+
 interface Props {
   label: string;
   href: string;
 }
 
 const { label, href } = Astro.props;
-import { Icon } from "astro-icon/components";
 ---
 
-<div class="flex flex-row items-center">
-  <a href={href} class="text-accent text-base hover:underline md:text-lg">
-    {label}
-  </a>
-  <Icon name="fa7-solid:chevron-right" class="text-accent size-4" />
-</div>
+<a href={href} class="text-accent inline-flex min-h-9 items-center gap-1 text-base hover:underline">
+  {label}
+  <Icon name="fa7-solid:chevron-right" class="size-3" aria-hidden="true" />
+</a>

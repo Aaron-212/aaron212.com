@@ -1,0 +1,34 @@
+---
+import { getLocale } from "@/lib/i18n";
+import { transformedImageUrl, transformedSrcset } from "@/lib/images";
+
+const source = "https://images-bucket.aaron212.com/portfolio/mcsrvrs/McSrvrS%20Hero%20Showcase.png";
+const alt = {
+  en: "McSrvrS showing server status and player counts on Mac, iPad, and iPhone",
+  "zh-cn": "McSrvrS在Mac、iPad和iPhone上显示服务器状态和在线人数",
+}[getLocale(Astro.currentLocale)];
+---
+
+<div class="devices relative isolate w-full max-w-3xl">
+  <img
+    src={transformedImageUrl(source, 1024)}
+    srcset={transformedSrcset(source, [640, 1024, 1536, 2048])}
+    sizes="(min-width: 51rem) 48rem, calc(100vw - 3rem)"
+    {alt}
+    class="w-full"
+    width={5120}
+    height={2644}
+    fetchpriority="high"
+  />
+</div>
+
+<style>
+  /* The transparent image includes a small margin below the devices. */
+  .devices::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 92% 0 0;
+    background: radial-gradient(ellipse, rgb(0 0 0 / 24%), transparent 72%);
+  }
+</style>

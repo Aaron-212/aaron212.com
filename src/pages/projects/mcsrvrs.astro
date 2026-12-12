@@ -1,18 +1,13 @@
 ---
 import BranchTag from "@/components/BranchTag.astro";
 import HeroButton from "@/components/HeroButton.astro";
+import McSrvrSDevices from "@/components/McSrvrSDevices.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="McSrvrS">
   <div class="mx-auto mb-12 flex max-w-4xl flex-col items-center gap-5 px-6 text-center">
-    <img
-      src="https://images-bucket.aaron212.com/portfolio/mcsrvrs/McSrvrS%20Hero%20Showcase.png"
-      alt="McSrvrS Hero Showcase"
-      class="w-full rounded-xl"
-      width={2560}
-      height={1322}
-    />
+    <McSrvrSDevices />
     <div class="flex flex-wrap items-center justify-center gap-2">
       <h1 class="text-5xl font-medium lg:text-6xl">McSrvrS</h1>
       <BranchTag name="Alpha" tone="teal" />

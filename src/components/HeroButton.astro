@@ -1,23 +1,25 @@
 ---
+import { Icon } from "astro-icon/components";
+
 interface Props {
   label: string;
   href: string;
   variant?: "primary" | "secondary";
+  context?: string;
 }
 
-const { label, href, variant } = Astro.props;
+const { label, href, variant, context } = Astro.props;
 ---
 
 <a
-  class="focus-visible:outline-accent rounded-full px-6 py-2 text-base font-medium hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-lg"
-  class:list={[
-    {
-      "bg-blue-600 text-white hover:bg-blue-600/90 dark:bg-blue-600 dark:hover:bg-blue-600/90": variant === "primary",
-      "border-accent text-accent border hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white":
-        variant === "secondary",
-    },
-  ]}
+  class="focus-visible:outline-accent inline-flex min-h-11 items-center gap-1.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+  class:list={{
+    "bg-primary rounded-full px-6 py-2 text-white hover:bg-blue-700": variant === "primary",
+    "text-accent hover:underline": variant === "secondary",
+  }}
   href={href}
 >
   {label}
+  {context && <span class="sr-only"> ({context})</span>}
+  {variant === "secondary" && <Icon name="fa7-solid:chevron-right" class="size-3" aria-hidden="true" />}
 </a>

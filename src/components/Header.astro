@@ -135,21 +135,21 @@ const mobileLinks: Link[] = [
   <nav
     data-navigation
     aria-label={t.ariaMainNavigation}
-    class="bg-surface/80 pointer-events-auto relative flex h-12 w-full flex-col items-center overflow-clip backdrop-blur-xl transition-[height] duration-250 ease-in-out motion-reduce:transition-none"
+    class="bg-canvas/85 pointer-events-auto relative flex h-12 w-full flex-col items-center overflow-clip backdrop-blur-xl transition-[height] duration-250 ease-in-out motion-reduce:transition-none"
   >
-    <div class="mx-auto flex h-12 w-full max-w-4xl shrink-0 items-center gap-4 pr-4 pl-6">
+    <div class="mx-auto flex h-12 w-full max-w-5xl shrink-0 items-center justify-between gap-4 pr-4 pl-6">
       <a
         href={homeHref}
-        class="text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-accent rounded text-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-accent rounded text-lg font-semibold tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         Aaron212
       </a>
 
-      <div data-desktop-sections class="hidden h-12 items-center ps-2 lg:flex">
+      <div data-desktop-sections class="hidden h-12 items-center gap-6 text-sm lg:ms-16 lg:flex">
         {links.map((link, index) => (
           <div data-section-group class="group flex items-center px-1">
             <a
-              class="text-foreground group-hover:text-accent group-has-focus-visible:text-accent transition-colors"
+              class="text-muted aria-[current=page]:text-foreground group-hover:text-accent group-has-focus-visible:text-accent transition-colors aria-[current=page]:font-semibold"
               href={link.href}
               aria-current={isCurrentPage(link.href) ? "page" : undefined}
             >
@@ -169,7 +169,7 @@ const mobileLinks: Link[] = [
               id={`site-submenu-${index}`}
               hidden
               data-section-panel
-              class="absolute top-10 left-1/2 z-10 flex w-full max-w-4xl -translate-x-1/2 flex-col gap-2 px-6 pt-10"
+              class="absolute top-10 left-1/2 z-10 flex w-full max-w-5xl -translate-x-1/2 flex-col gap-2 px-6 pt-10"
             >
               <p class="text-muted text-sm">{link.label}</p>
               {link.links.map((sublink) => (
@@ -187,8 +187,6 @@ const mobileLinks: Link[] = [
         ))}
       </div>
 
-      <div class="grow"><!-- Spacer --></div>
-
       <div class="flex items-center">
         <div data-section-group data-desktop-other class="hidden h-12 items-center lg:flex">
           <button
@@ -205,7 +203,7 @@ const mobileLinks: Link[] = [
             id="site-submenu-other"
             hidden
             data-section-panel
-            class="absolute top-10 left-1/2 z-10 flex w-full max-w-4xl -translate-x-1/2 flex-col items-end gap-2 px-6 pt-10"
+            class="absolute top-10 left-1/2 z-10 flex w-full max-w-5xl -translate-x-1/2 flex-col items-end gap-2 px-6 pt-10"
           >
             <p class="text-muted text-sm">{rightLinks.label}</p>
             {rightLinks.links.map((link) => (
@@ -241,7 +239,7 @@ const mobileLinks: Link[] = [
           >
             <Icon name="fa7-solid:bars" class="size-5" />
           </summary>
-          <div class="absolute top-12 left-1/2 flex w-full max-w-4xl -translate-x-1/2 flex-col gap-2 px-6 pt-8">
+          <div class="absolute top-12 left-1/2 flex w-full max-w-5xl -translate-x-1/2 flex-col gap-2 px-6 pt-8">
             {mobileLinks.map((link) => (
               <a
                 class="text-foreground hover:text-accent focus-visible:text-accent text-2xl font-bold transition-colors duration-200 ease-in-out"

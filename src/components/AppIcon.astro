@@ -1,5 +1,6 @@
 ---
 import ColorSchemeImage from "@/components/ColorSchemeImage.astro";
+import { transformedImageUrl, transformedSrcset } from "@/lib/images";
 
 interface Props {
   lightSrc: string;
@@ -25,25 +26,13 @@ const {
 
 const responsiveWidths = [192, 384, 512, 768];
 const fallbackWidth = 512;
-
-function transformedImageUrl(src: string, transformedWidth: number) {
-  const url = new URL(src);
-
-  return `${url.origin}/cdn-cgi/image/format=auto,quality=medium-high,width=${transformedWidth}${url.pathname}${url.search}`;
-}
-
-function transformedSrcset(src: string) {
-  return responsiveWidths
-    .map((responsiveWidth) => `${transformedImageUrl(src, responsiveWidth)} ${responsiveWidth}w`)
-    .join(", ");
-}
 ---
 
 <ColorSchemeImage
   lightSrc={transformedImageUrl(lightSrc, fallbackWidth)}
   darkSrc={transformedImageUrl(darkSrc, fallbackWidth)}
-  lightSrcset={transformedSrcset(lightSrc)}
-  darkSrcset={transformedSrcset(darkSrc)}
+  lightSrcset={transformedSrcset(lightSrc, responsiveWidths)}
+  darkSrcset={transformedSrcset(darkSrc, responsiveWidths)}
   {sizes}
   {alt}
   class={className}

@@ -6,15 +6,16 @@
 @theme {
   --container-prose: 65ch;
   --color-canvas: light-dark(var(--color-white), var(--color-black));
-  --color-foreground: light-dark(var(--color-black), var(--color-white));
-  --color-surface: light-dark(var(--color-slate-50), var(--color-slate-950));
-  --color-surface-muted: light-dark(var(--color-slate-100), var(--color-slate-900));
-  --color-surface-hover: light-dark(var(--color-slate-200), var(--color-slate-800));
-  --color-border: light-dark(var(--color-slate-200), var(--color-slate-800));
-  --color-muted: light-dark(var(--color-slate-700), var(--color-slate-300));
-  --color-secondary: light-dark(var(--color-slate-600), var(--color-slate-300));
-  --color-subtle: light-dark(var(--color-slate-500), var(--color-slate-400));
-  --color-accent: light-dark(var(--color-blue-600), var(--color-blue-400));
+  --color-foreground: light-dark(#1d1d1f, #f5f5f7);
+  --color-surface: light-dark(#f5f5f7, #161617);
+  --color-surface-muted: light-dark(#fafafa, #101010);
+  --color-surface-hover: light-dark(#e8e8ed, #2c2c2e);
+  --color-border: light-dark(#d2d2d7, #424245);
+  --color-muted: light-dark(#424245, #dedee3);
+  --color-secondary: light-dark(#606065, #bcbcc2);
+  --color-subtle: light-dark(#68686e, #a1a1a6);
+  --color-accent: light-dark(#0066cc, #2997ff);
+  --color-primary: #006edb;
 }
 
 :root {

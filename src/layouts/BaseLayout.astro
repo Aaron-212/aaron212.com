@@ -87,7 +87,7 @@ const defaultLocaleUrl = getAbsoluteLocaleUrl(baseLocale, routePath);
   </head>
   <body class="bg-canvas text-foreground flex min-h-dvh flex-col">
     <Header />
-    <main id="content" tabindex="-1" class="mt-4 flex-1 scroll-mt-16 select-none">
+    <main id="content" tabindex="-1" class="flex-1 scroll-mt-16 select-none" class:list={{ "mt-4": routePath !== "/" }}>
       <slot />
     </main>
     <Footer {translationFallback} />
