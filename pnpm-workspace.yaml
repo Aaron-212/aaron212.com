@@ -1,9 +1,6 @@
 pmOnFail: "ignore"
 allowBuilds:
   workerd: true
-minimumReleaseAgeExclude:
-  - "@cloudflare/build-output-utils@1.0.0"
-  - "@cloudflare/config@1.0.0"
-  - "@cloudflare/runtime-types@1.0.0"
-  - cf@1.0.0
-  - miniflare@5.20261207.0
+overrides:
+  # 0.1.5 breaks ClientRouter prerendering with Astro 7.4.14.
+  "astro@7.4.14>@astrojs/vite-plugin-astro": "0.1.4"
