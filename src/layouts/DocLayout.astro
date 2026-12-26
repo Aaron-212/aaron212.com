@@ -19,7 +19,7 @@ const { title, lang, headings = [], heavyCode = false } = Astro.props;
     class="mx-auto my-8 flex max-w-6xl flex-col-reverse gap-8 px-6 lg:flex-row lg:items-start lg:justify-center"
     class:list={[
       {
-        "2xl:grid 2xl:max-w-none 2xl:grid-cols-[1fr_auto_1fr] 2xl:px-0": headings.length > 0,
+        "2xl:grid 2xl:max-w-none 2xl:grid-cols-[1fr_minmax(0,auto)_1fr] 2xl:px-0": headings.length > 0,
       },
     ]}
   >
@@ -33,7 +33,7 @@ const { title, lang, headings = [], heavyCode = false } = Astro.props;
       ]}
     >
       <slot name="navigation" />
-      <h1>{title}</h1>
+      <h1 class="mb-6">{title}</h1>
       <slot />
     </article>
     {headings.length > 0 && (

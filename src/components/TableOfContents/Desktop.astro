@@ -17,7 +17,7 @@ const t = messages[getLocale(Astro.currentLocale)];
   data-table-of-contents
   class="not-prose bg-canvas hidden py-8 pe-6 lg:sticky lg:top-12 lg:block lg:h-[calc(100dvh-3rem)] lg:w-64 lg:flex-none lg:overflow-y-auto lg:overscroll-y-contain 2xl:col-start-3 2xl:w-74 2xl:justify-self-end"
 >
-  <p class="mb-3 ps-6 text-sm font-semibold tracking-wide uppercase">{t.tocOnThisPage}</p>
+  <p class="toc-label mb-3 ps-6">{t.tocOnThisPage}</p>
   <div class="relative">
     <span
       aria-hidden="true"
@@ -28,7 +28,7 @@ const t = messages[getLocale(Astro.currentLocale)];
       {headings.map(({ depth, slug, text }) => (
         <li
           class:list={[
-            "group text-foreground/60 aria-[current=location]:text-accent hover:text-foreground line-clamp-1 py-1 transition-colors",
+            "group text-foreground/60 aria-[current=location]:text-accent hover:text-foreground py-1 leading-snug wrap-anywhere transition-colors",
             {
               "ps-6": depth <= 2,
               "ps-10": depth === 3,
@@ -39,7 +39,7 @@ const t = messages[getLocale(Astro.currentLocale)];
           ]}
           data-toc-item
         >
-          <a class="block text-inherit transition-all group-aria-[current=location]:font-semibold" href={`#${slug}`}>
+          <a class="block text-inherit group-aria-[current=location]:font-semibold" href={`#${slug}`}>
             {text}
           </a>
         </li>

@@ -61,8 +61,8 @@ const { type, title, monospaceTitle, description, actions, icon, tag } = Astro.p
         <div class="flex flex-wrap items-center gap-2">
           <h2
             class:list={[
-              "font-semibold tracking-tight wrap-anywhere",
-              monospaceTitle ? "font-mono text-lg select-all md:text-2xl" : "text-2xl md:text-3xl",
+              "font-semibold wrap-anywhere",
+              monospaceTitle ? "font-mono text-lg select-all md:text-2xl" : "text-2xl tracking-tight md:text-3xl",
             ]}
           >
             {title}
@@ -73,7 +73,7 @@ const { type, title, monospaceTitle, description, actions, icon, tag } = Astro.p
         {type && <p class="text-secondary text-sm">{type}</p>}
       </div>
 
-      {description && <p class="text-muted leading-relaxed">{description}</p>}
+      {description && <p class="text-muted leading-relaxed text-pretty">{description}</p>}
 
       <div class="flex flex-wrap items-center gap-x-5">
         {actions.map((action) => (

@@ -23,7 +23,7 @@ const locale = getLocale(Astro.currentLocale);
     class="mx-auto my-8 flex max-w-6xl flex-col-reverse gap-8 px-6 lg:flex-row lg:items-start lg:justify-center"
     class:list={[
       {
-        "2xl:grid 2xl:max-w-none 2xl:grid-cols-[1fr_auto_1fr] 2xl:px-0": headings.length > 0,
+        "2xl:grid 2xl:max-w-none 2xl:grid-cols-[1fr_minmax(0,auto)_1fr] 2xl:px-0": headings.length > 0,
       },
     ]}
   >
@@ -36,8 +36,8 @@ const locale = getLocale(Astro.currentLocale);
         },
       ]}
     >
-      <h1>{title}</h1>
-      <p lang={locale} class="text-subtle">
+      <h1 class="mb-2">{title}</h1>
+      <p lang={locale} class="text-subtle mt-0 mb-6 text-sm">
         <time datetime={date.toISOString()}>{date.toLocaleDateString(locale)}</time>
       </p>
       <slot />

@@ -15,17 +15,19 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       sizes="(min-width: 64rem) 14rem, 12rem"
     />
     <div class="flex flex-wrap items-center justify-center gap-2">
-      <h1 class="text-5xl font-medium lg:text-6xl">FnPilot</h1>
+      <h1 class="tracking-display text-5xl font-medium lg:text-6xl">FnPilot</h1>
       <BranchTag name="Beta" tone="teal" />
     </div>
-    <p class="text-muted mt-5 text-xl font-light lg:text-2xl">
+    <p class="text-muted mt-5 text-xl font-light text-balance lg:text-2xl">
       Change fn key settings based on the frontmost window automatically.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       <HeroButton label="Releases" href="https://github.com/Aaron-212/FnPilot/releases/latest" variant="primary" />
       <HeroButton label="Check it on GitHub" href="https://github.com/Aaron-212/FnPilot" variant="secondary" />
     </div>
-    <p class="p-4 text-slate-500">Requires macOS 26.0 or later | Universal Binary (Apple Silicon or Intel)</p>
+    <p class="p-4 text-sm text-balance text-slate-500">
+      Requires macOS 26.0 or later | <span class="whitespace-nowrap">Universal Binary</span> (Apple Silicon or Intel)
+    </p>
   </div>
   <div class="prose prose-content mx-auto min-w-0 px-6 select-auto">
     <p>

@@ -14,7 +14,7 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf()
         <li>
           <a
             lang={post.data.lang}
-            class="hover:text-accent focus-visible:text-accent text-xl font-semibold transition-colors"
+            class="hover:text-accent focus-visible:text-accent block text-xl leading-snug font-semibold text-balance transition-colors"
             href={`/zh-cn/blog/${post.id}/`}
           >
             {post.data.title}
