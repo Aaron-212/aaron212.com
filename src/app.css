@@ -26,6 +26,12 @@
   text-autospace: normal;
 }
 
+/* Tint Safari's edge effect while keeping the original canvas under the backdrop. */
+:root:has([data-navigation][data-expanded], [data-mobile-menu][open]) {
+  background-color: color-mix(in oklab, var(--color-surface) 25%, var(--color-canvas));
+  background-image: linear-gradient(var(--color-canvas), var(--color-canvas));
+}
+
 @utility prose-content {
   @apply prose-slate dark:prose-invert lg:prose-lg prose-h1:font-semibold;
 }
