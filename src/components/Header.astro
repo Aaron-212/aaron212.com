@@ -256,6 +256,7 @@ const mobileLinks: Link[] = [
     </div>
   </nav>
 </header>
+<div data-header-backdrop aria-hidden="true"></div>
 
 <script>
   let cleanupNavigation: (() => void) | undefined;
@@ -266,6 +267,7 @@ const mobileLinks: Link[] = [
     const nav = document.querySelector<HTMLElement>("[data-navigation]");
     if (!nav) return;
     const navigation = nav;
+    const backdrop = document.querySelector<HTMLElement>("[data-header-backdrop]");
 
     const controller = new AbortController();
     const { signal } = controller;
@@ -275,6 +277,43 @@ const mobileLinks: Link[] = [
     const mobileMenu = navigation.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
     let active: { button: HTMLButtonElement; panel: HTMLElement } | undefined;
     let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+    let backdropResizeObserver: ResizeObserver | undefined;
+
+    function isExpanded() {
+      return Boolean(active || mobileMenu?.open);
+    }
+
+    function clearBackdropHeight() {
+      backdrop?.style.removeProperty("--header-backdrop-height");
+    }
+
+    function stopBackdropObserver() {
+      backdropResizeObserver?.disconnect();
+      backdropResizeObserver = undefined;
+    }
+
+    function measureBackdropHeight() {
+      if (!backdrop || !isExpanded()) return;
+      backdrop.style.setProperty("--header-backdrop-height", "0px");
+      const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight);
+      backdrop.style.setProperty("--header-backdrop-height", `${height}px`);
+    }
+
+    function syncBackdrop() {
+      if (!backdrop) return;
+      if (!isExpanded()) {
+        stopBackdropObserver();
+        if (getComputedStyle(backdrop).display === "none") clearBackdropHeight();
+        return;
+      }
+
+      measureBackdropHeight();
+      if (!backdropResizeObserver) {
+        backdropResizeObserver = new ResizeObserver(measureBackdropHeight);
+        backdropResizeObserver.observe(document.documentElement);
+        backdropResizeObserver.observe(document.body);
+      }
+    }
 
     function cancelHover() {
       clearTimeout(hoverTimer);
@@ -284,6 +323,7 @@ const mobileLinks: Link[] = [
     function closeMobileMenu(restoreFocus = false) {
       if (!mobileMenu?.open) return;
       mobileMenu.open = false;
+      syncBackdrop();
       if (restoreFocus) mobileMenu.querySelector<HTMLElement>("summary")?.focus();
     }
 
@@ -296,6 +336,7 @@ const mobileLinks: Link[] = [
       panel.hidden = true;
       button.setAttribute("aria-expanded", "false");
       navigation.removeAttribute("data-expanded");
+      syncBackdrop();
     }
 
     function openMenu(button: HTMLButtonElement, panel: HTMLElement) {
@@ -308,6 +349,7 @@ const mobileLinks: Link[] = [
       panel.hidden = false;
       button.setAttribute("aria-expanded", "true");
       navigation.setAttribute("data-expanded", "");
+      syncBackdrop();
     }
 
     for (const group of groups) {
@@ -356,10 +398,35 @@ const mobileLinks: Link[] = [
       { signal },
     );
 
+    mobileMenu?.addEventListener("toggle", syncBackdrop, { signal });
+
+    backdrop?.addEventListener(
+      "click",
+      () => {
+        closeMenu();
+        closeMobileMenu();
+      },
+      { signal },
+    );
+
+    backdrop?.addEventListener(
+      "transitionend",
+      (event) => {
+        if (event.target === backdrop && event.propertyName === "opacity" && !isExpanded()) {
+          clearBackdropHeight();
+        }
+      },
+      { signal },
+    );
+
+    window.addEventListener("resize", measureBackdropHeight, { signal });
+    window.visualViewport?.addEventListener("resize", measureBackdropHeight, { signal });
+
     document.addEventListener(
       "pointerdown",
       (event) => {
-        if (!navigation.contains(event.target as Node)) {
+        const target = event.target as Node | null;
+        if (target && !navigation.contains(target) && target !== backdrop) {
           closeMenu();
           closeMobileMenu();
         }
@@ -395,9 +462,13 @@ const mobileLinks: Link[] = [
     );
     hover.addEventListener("change", cancelHover, { signal });
 
+    syncBackdrop();
+
     cleanupNavigation = () => {
       closeMenu();
       closeMobileMenu();
+      stopBackdropObserver();
+      clearBackdropHeight();
       controller.abort();
       cleanupNavigation = undefined;
     };
@@ -408,10 +479,18 @@ const mobileLinks: Link[] = [
 </script>
 
 <style>
-  [data-site-header]::before {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+  :global(:root:has([data-site-header] [data-navigation][data-expanded], [data-site-header] [data-mobile-menu][open])) {
+    background-color: color-mix(in oklab, var(--color-surface) 25%, var(--color-canvas));
+    background-image: linear-gradient(var(--color-canvas), var(--color-canvas));
+  }
+
+  [data-header-backdrop] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 40;
+    display: none;
+    block-size: var(--header-backdrop-height, 100%);
     pointer-events: none;
     visibility: hidden;
     opacity: 0;
@@ -419,8 +498,9 @@ const mobileLinks: Link[] = [
     backdrop-filter: blur(24px);
     transition:
       opacity 250ms ease-in-out,
-      visibility 250ms ease-in-out;
-    content: "";
+      visibility 250ms ease-in-out,
+      display 250ms ease-in-out;
+    transition-behavior: allow-discrete;
   }
 
   [data-section-panel][hidden] {
@@ -446,10 +526,17 @@ const mobileLinks: Link[] = [
     }
   }
 
-  [data-site-header]:has([data-navigation][data-expanded], [data-mobile-menu][open])::before {
+  [data-site-header]:has([data-navigation][data-expanded], [data-mobile-menu][open]) + [data-header-backdrop] {
+    display: block;
     pointer-events: auto;
     visibility: visible;
     opacity: 1;
+  }
+
+  @starting-style {
+    [data-site-header]:has([data-navigation][data-expanded], [data-mobile-menu][open]) + [data-header-backdrop] {
+      opacity: 0;
+    }
   }
 
   @media (pointer: coarse) {
@@ -464,7 +551,7 @@ const mobileLinks: Link[] = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-site-header]::before {
+    [data-header-backdrop] {
       transition: none;
     }
   }
